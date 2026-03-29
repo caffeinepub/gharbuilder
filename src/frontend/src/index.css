@@ -1,0 +1,293 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Black & Purple Dark Theme */
+    --background: 0.08 0 0;
+    --foreground: 0.93 0.01 280;
+
+    --card: 0.11 0.005 280;
+    --card-foreground: 0.93 0.01 280;
+
+    --popover: 0.13 0.01 280;
+    --popover-foreground: 0.93 0.01 280;
+
+    /* Purple primary */
+    --primary: 0.55 0.22 290;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.16 0.02 280;
+    --secondary-foreground: 0.85 0.02 280;
+
+    --muted: 0.15 0.01 280;
+    --muted-foreground: 0.55 0.03 280;
+
+    --accent: 0.62 0.25 295;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.22 0.03 280;
+    --input: 0.18 0.02 280;
+    --ring: 0.55 0.22 290;
+
+    --chart-1: 0.55 0.22 290;
+    --chart-2: 0.62 0.25 295;
+    --chart-3: 0.48 0.18 285;
+    --chart-4: 0.7 0.15 300;
+    --chart-5: 0.4 0.2 275;
+
+    --sidebar: 0.1 0.005 280;
+    --sidebar-foreground: 0.93 0.01 280;
+    --sidebar-primary: 0.55 0.22 290;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.16 0.02 280;
+    --sidebar-accent-foreground: 0.85 0.02 280;
+    --sidebar-border: 0.22 0.03 280;
+    --sidebar-ring: 0.55 0.22 290;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    background-color: #080810;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Space Grotesk", sans-serif;
+  }
+}
+
+@layer utilities {
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.3), 0 0 40px
+      rgba(124, 58, 237, 0.1);
+  }
+
+  .glow-purple-sm {
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.25);
+  }
+
+  .border-purple-glow {
+    border-color: rgba(124, 58, 237, 0.5);
+    box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.2);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #a855f7, #7c3aed, #6d28d9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-card {
+    background: rgba(17, 10, 30, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+  }
+
+  .purple-gradient-bg {
+    background: linear-gradient(
+      135deg,
+      rgba(124, 58, 237, 0.15),
+      rgba(109, 40, 217, 0.05)
+    );
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(124, 58, 237, 0.4) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(124, 58, 237, 0.4);
+    border-radius: 2px;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(124, 58, 237, 0.6), 0 0 50px
+      rgba(124, 58, 237, 0.2);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(124, 58, 237, 0.2),
+    transparent
+  );
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+}
+
+/* ── Created by Lavhi – text animation ─────────────────────────────────── */
+
+/* Shimmer sweep across the pill */
+@keyframes lavhi-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Gradient text wave for "Lavhi" */
+@keyframes lavhi-wave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Sparkle pulse */
+@keyframes lavhi-sparkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    opacity: 0.7;
+    transform: scale(1.2) rotate(15deg);
+  }
+  75% {
+    opacity: 0.9;
+    transform: scale(0.9) rotate(-10deg);
+  }
+}
+
+/* Border glow pulse */
+@keyframes lavhi-border-glow {
+  0%,
+  100% {
+    border-color: rgba(124, 58, 237, 0.3);
+    box-shadow: 0 0 0px rgba(124, 58, 237, 0);
+  }
+  50% {
+    border-color: rgba(168, 85, 247, 0.7);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.35), 0 0 24px
+      rgba(124, 58, 237, 0.15);
+  }
+}
+
+.created-by-lavhi-wrapper {
+  animation: lavhi-border-glow 3s ease-in-out infinite;
+}
+
+/* The sweeping highlight bar */
+.created-by-lavhi-shimmer {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(168, 85, 247, 0.18) 40%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(168, 85, 247, 0.18) 60%,
+    transparent 100%
+  );
+  animation: lavhi-sweep 2.8s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Base text colour */
+.created-by-lavhi-text {
+  color: #e2e8f0;
+  position: relative;
+  z-index: 1;
+}
+
+/* "Lavhi" name – animated gradient */
+.created-by-lavhi-name {
+  background: linear-gradient(
+    90deg,
+    #e2e8f0 0%,
+    #a855f7 30%,
+    #7c3aed 50%,
+    #a855f7 70%,
+    #e2e8f0 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: lavhi-wave 3s linear infinite;
+}
+
+/* Sparkle icon */
+.created-by-lavhi-sparkle {
+  animation: lavhi-sparkle 2.4s ease-in-out infinite;
+  position: relative;
+  z-index: 1;
+}
