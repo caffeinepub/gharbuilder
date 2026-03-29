@@ -6,8 +6,9 @@ import {
   createRoute,
   createRouter,
   redirect,
-  useLocation,
+  useNavigate,
 } from "@tanstack/react-router";
+import { useEffect } from "react";
 import ProfileSetupModal from "./components/auth/ProfileSetupModal";
 import MainLayout from "./components/layout/MainLayout";
 import { useInternetIdentity } from "./hooks/useInternetIdentity";
@@ -36,7 +37,7 @@ function RootLayout() {
     isFetched,
   } = useGetCallerUserProfile();
 
-  const location = useLocation();
+  const navigate = useNavigate();
 
   const isAuthenticated = !!identity;
   const showProfileSetup =
@@ -44,10 +45,12 @@ function RootLayout() {
 
   // Redirect to language selection if no language is stored
   const hasLanguage = !!localStorage.getItem("gharbuilder_language");
-  const isOnLanguagePage = location.pathname === "/select-language";
-  if (!hasLanguage && !isOnLanguagePage) {
-    throw redirect({ to: "/select-language" });
-  }
+
+  useEffect(() => {
+    if (!hasLanguage) {
+      navigate({ to: "/select-language" });
+    }
+  }, [hasLanguage, navigate]);
 
   if (isInitializing) {
     return (
@@ -74,9 +77,16 @@ function RootLayout() {
 // Authenticated layout wrapper
 function AuthenticatedLayout() {
   const { identity } = useInternetIdentity();
-  if (!identity) {
-    throw redirect({ to: "/" });
-  }
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!identity) {
+      navigate({ to: "/" });
+    }
+  }, [identity, navigate]);
+
+  if (!identity) return null;
+
   return (
     <MainLayout>
       <Outlet />
